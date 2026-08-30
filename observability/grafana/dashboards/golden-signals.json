@@ -1,0 +1,17 @@
+{
+  "title": "Aegis - SRE Golden Signals Dashboard",
+  "panels": [
+    {
+      "title": "Latency (P99)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))" }]
+    },
+    {
+      "title": "Traffic (RPS)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(rate(http_requests_total[5m]))" }]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+groups:
+  - name: aegis-slo-burn-rate-alerts
+    rules:
+      - alert: HighErrorRateBurnRate14x
+        expr: (sum(rate(http_requests_total{status=~"5.."}[1h])) / sum(rate(http_requests_total[1h]))) > (1 - 0.999) * 14.4
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Error Budget consumido rapidamente (14.4x Burn Rate)"

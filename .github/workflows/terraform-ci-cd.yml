@@ -1,0 +1,13 @@
+name: Aegis IaC Pipeline
+on:
+  push:
+    branches: [ "main" ]
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_version: 1.6.0
+      - run: terraform fmt -check -recursive
