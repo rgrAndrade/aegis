@@ -6,5 +6,5 @@ terraform {
 }
 resource "aws_vpc" "aegis_vpc" {
   cidr_block = var.vpc_cidr
-  tags = { Name = "aegis-vpc-${var.environment}" }
+  tags       = { Name = "aegis-vpc-${var.environment}" }
 }
